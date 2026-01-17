@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatBot Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>🤖 ChatBot Platform</h1>
+      <div class="header-actions">
+        <span id="userEmail" class="user-info"></span>
+        <button onclick="logout()" class="btn btn-secondary">Logout</button>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <h3>Projects</h3>
+          <button onclick="showCreateProject()" class="btn btn-primary btn-small">+ New Project</button>
+          <div id="projectsList" class="projects-list"></div>
+        </div>
+      </aside>
+
+      <main class="chat-area">
+        <div id="welcomeScreen" class="welcome-screen">
+          <h2>Welcome to ChatBot Platform</h2>
+          <p>Select a project from the sidebar or create a new one to start chatting.</p>
+        </div>
+
+        <div id="projectView" style="display: none;">
+          <div class="project-header">
+            <h2 id="projectName">Project Name</h2>
+            <div class="project-actions">
+              <button onclick="showProjectSettings()" class="btn btn-secondary btn-small">⚙️ Settings</button>
+              <button onclick="deleteCurrentProject()" class="btn btn-danger btn-small">🗑️ Delete</button>
+            </div>
+          </div>
+
+          <div class="project-tabs">
+            <button class="tab-btn active" onclick="showTab('chat', this)">💬 Chat</button>
+            <button class="tab-btn" onclick="showTab('prompt', this)">📝 Prompt</button>
+            <button class="tab-btn" onclick="showTab('files', this)">📁 Files</button>
+          </div>
+
+          <div id="chatTab" class="tab-content active">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-container">
+              <textarea id="messageInput" placeholder="Type your message..." rows="3"></textarea>
+              <button onclick="sendMessage()" class="btn btn-primary" id="sendBtn">Send</button>
+            </div>
+          </div>
+
+          <div id="promptTab" class="tab-content">
+            <div class="prompt-editor">
+              <h3>System Prompt</h3>
+              <p class="help-text">Define how your chatbot should behave. This prompt will be used for all conversations in this project.</p>
+              <textarea id="promptInput" placeholder="You are a helpful assistant..." rows="10"></textarea>
+              <button onclick="savePrompt()" class="btn btn-primary">Save Prompt</button>
+            </div>
+          </div>
+
+          <div id="filesTab" class="tab-content">
+            <div class="files-section">
+              <h3>Uploaded Files</h3>
+              <div class="file-upload-area">
+                <input type="file" id="fileInput" multiple style="display: none;" onchange="handleFileSelect()">
+                <button onclick="document.getElementById('fileInput').click()" class="btn btn-primary">📤 Upload File</button>
+                <p class="help-text">Upload files to provide context to your chatbot (PDF, TXT, etc.)</p>
+              </div>
+              <div id="filesList" class="files-list"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Create Project Modal -->
+    <div id="createProjectModal" class="modal">
+      <div class="modal-content">
+        <h3>Create New Project</h3>
+        <input type="text" id="newProjectName" placeholder="Project Name" required>
+        <div class="modal-actions">
+          <button onclick="createProject()" class="btn btn-primary">Create</button>
+          <button onclick="closeModal('createProjectModal')" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
